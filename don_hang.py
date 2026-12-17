@@ -62,7 +62,6 @@ class OrderBook:
         normalized_phone = self.normalize_phone(phone)
         items = self.parse_items(raw_items)
 
-        # Chỉ tăng mã đơn sau khi mọi dữ liệu đầu vào hợp lệ.
         order_id = f"DH{self.next_order_number:06d}"
         order = {
             "order_id": order_id,
@@ -83,7 +82,6 @@ class OrderBook:
         if not customer_orders:
             raise LookupError(f"Khách {normalized_phone} chưa có đơn")
 
-        # Dict giữ thứ tự chèn: khi bằng số lượng, sản phẩm xuất hiện trước thắng.
         totals = {}
         for order in customer_orders.values():
             for item in order["items"]:
