@@ -59,6 +59,7 @@ def main():
             break
 
         else:
+            print("Lựa chọn không hợp lệ.")
             print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 4.")
 
 
