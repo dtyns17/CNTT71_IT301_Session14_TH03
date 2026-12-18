@@ -31,12 +31,12 @@ def main():
 
         elif choice == "2":
             phone = input("Số điện thoại: ")
-            try:
-                order_ids = orders_of(book, phone)
-                print("1. Danh sách đơn  2. Thuốc mua nhiều nhất")
-                sub_choice = input("Chọn: ").strip()
+            print("1. Danh sách đơn  2. Thuốc mua nhiều nhất")
+            sub_choice = input("Chọn: ").strip()
 
+            try:
                 if sub_choice == "1":
+                    order_ids = orders_of(book, phone)
                     print("Các đơn: " + ", ".join(order_ids))
                 elif sub_choice == "2":
                     medicine, quantity = top_medicine(book, phone)
