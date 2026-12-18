@@ -1,57 +1,66 @@
-"""Giao diện dòng lệnh cho chương trình quản lý đơn hàng."""
-
-from don_hang import make_book
-
-
-def print_menu():
-    print("\n========== QUẢN LÝ ĐƠN HÀNG ==========")
-    print("1. Tạo đơn hàng")
-    print("2. Tra cứu khách hàng")
-    print("3. Hủy đơn hàng")
-    print("0. Thoát")
+"""Chương trình menu dòng lệnh đơn thuốc An Khang. Chạy: python main.py"""
+from don_thuoc import make_book, add_order, orders_of, top_medicine, cancel_order
 
 
-def run():
+def show_menu():
+    """Có sẵn. In menu chính."""
+    print()
+    print("===== AN KHANG - ĐƠN THUỐC =====")
+    print("1. Tạo đơn")
+    print("2. Tra cứu theo khách")
+    print("3. Hủy đơn")
+    print("4. Thoát")
+
+
+def main():
+    """Vòng lặp menu; mọi lỗi nghiệp vụ được thông báo và chương trình tiếp tục."""
     book = make_book()
-    print("Đã nạp dữ liệu mẫu.")
 
     while True:
-        print_menu()
-        choice = input("Chọn chức năng: ").strip()
+        show_menu()
+        choice = input("Chọn chức năng (1-4): ").strip()
 
-        try:
-            if choice == "1":
-                phone = input("Nhập số điện thoại khách hàng: ")
-                raw_items = input("Nhập sản phẩm (VD: SP001 x2, SP002 x1): ")
-                order = book.create_order(phone, raw_items)
-                print(f"Tạo đơn thành công: {order['order_id']}")
+        if choice == "1":
+            phone = input("Số điện thoại: ")
+            items = input("Thuốc: ")
+            try:
+                order_id = add_order(book, phone, items)
+                print(f"Đã tạo đơn {order_id}.")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
 
-            elif choice == "2":
-                phone = input("Nhập số điện thoại cần tra cứu: ")
-                result = book.lookup_customer(phone)
-                print(f"Khách hàng: {result['phone']}")
-                print("Các đơn đang hoạt động:", ", ".join(result["order_ids"]))
-                print(
-                    "Sản phẩm có tổng số lượng cao nhất:",
-                    f"{result['most_purchased']} "
-                    f"({result['most_purchased_quantity']} sản phẩm)"
-                )
+        elif choice == "2":
+            phone = input("Số điện thoại: ")
+            try:
+                order_ids = orders_of(book, phone)
+                print("1. Danh sách đơn  2. Thuốc mua nhiều nhất")
+                sub_choice = input("Chọn: ").strip()
 
-            elif choice == "3":
-                order_id = input("Nhập mã đơn cần hủy: ")
-                cancelled = book.cancel_order(order_id)
-                print(f"Đã hủy đơn {cancelled['order_id']}.")
+                if sub_choice == "1":
+                    print("Các đơn: " + ", ".join(order_ids))
+                elif sub_choice == "2":
+                    medicine, quantity = top_medicine(book, phone)
+                    print(f"Mua nhiều nhất: {medicine} ({quantity})")
+                else:
+                    print("Lựa chọn không hợp lệ.")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
 
-            elif choice == "0":
-                print("Đã thoát chương trình.")
-                break
+        elif choice == "3":
+            order_text = input("Mã đơn: ")
+            try:
+                phone = cancel_order(book, order_text)
+                print(f"Đã hủy đơn của khách {phone}.")
+            except ValueError as error:
+                print(f"Lỗi: {error}")
 
-            else:
-                print("Lựa chọn không hợp lệ. Vui lòng chọn lại.")
+        elif choice == "4":
+            print(f"Đang lưu {len(book['orders'])} đơn. Tạm biệt!")
+            break
 
-        except (ValueError, LookupError) as error:
-            print(f"Lỗi: {error}")
+        else:
+            print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 4.")
 
 
 if __name__ == "__main__":
-    run()
+    main()
